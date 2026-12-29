@@ -147,7 +147,11 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif!important}
 <button class="row" onclick="sideMenu(false);document.getElementById('size').scrollIntoView()">Size Guide</button><h4>CUSTOMER ACCOUNT</h4><button class="row" onclick="account(false)">Sign In</button><button class="row" onclick="account(true)">Create Account</button><button class="row" onclick="track()">Track Order</button></aside>
 <div class="overlay" id="overlay" onclick="closeDrawer()"></div><aside class="drawer" id="drawer"><div class="drawer-head"><h3 id="drawerTitle">Shopping Bag</h3><button class="close" onclick="closeDrawer()">×</button></div><div id="drawerBody"></div></aside>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card"><button class="close" style="position:absolute;right:12px;top:8px;z-index:2" onclick="closeModal()">×</button><img id="modalImg" src="" alt=""><div class="modal-info"><div class="eyebrow">SHERNS collection</div><h2 id="modalName"></h2><div class="price" id="modalPrice"></div><p id="modalDesc"></p><label style="font-size:11px;letter-spacing:1px">SELECT SIZE</label><select id="modalSize"><option value="">Choose your size</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select><button class="btn" style="width:100%" onclick="addFromModal()">Add to bag</button></div></div></div><div class="modal" id="page" onclick="if(event.target===this)this.classList.remove('show')"><div class="modal-card" style="display:block;max-width:520px;padding:30px;max-height:85vh;overflow:auto"><button class="close" style="float:right" aria-label="Close" onclick="document.getElementById('page').classList.remove('show')">×</button><h2 id="pageTitle"></h2><div class="info" id="pageText"></div></div></div><div class="toast" id="toast" role="status"></div>
-<script src="config.js"></script>
+<script>document.write('<script src="content.js?'+Date.now()+'"><\/script>')</script>
+<script>(()=>{const D=window.SHERNS_DATA;if(!D)return;const an=document.querySelector('.announcement');if(an&&D.announcement)an.textContent=D.announcement;
+if(D.hero.length){const g=document.querySelector('.gallery'),dots=g.querySelector('.dotsrow');g.querySelectorAll('.slide').forEach(x=>x.remove());D.hero.forEach((u,i)=>{const m=new Image();m.className='slide'+(i?'':' on');m.src=u;m.alt='SHERNS';g.insertBefore(m,dots)})}
+for(const [c,u] of Object.entries(D.covers)){const box=document.getElementById('covers');let m=box.querySelector('[data-cat="'+c+'"]');if(!m){m=new Image();m.dataset.cat=c;box.append(m)}m.src=u;m.dataset.pos='50% 30%'}
+const f=document.querySelector('.filters');f.innerHTML='';['All','New',...new Set(D.products.map(p=>p.cat))].forEach((c,i)=>{const b=document.createElement('button');b.className='filter'+(i?'':' active');b.textContent=c;b.onclick=()=>setFilter(c,b);f.append(b)})})();</script>
 <script>
 /* ===== SHOP SETTINGS: edit this part ===== */
 const SHOP={
@@ -170,6 +174,7 @@ const items=[
 {id:7,name:'Soft Layer Abaya Style',cat:'Modest Wear',price:189,image:'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=85',tag:'New'},
 {id:8,name:'Effortless Day Top',cat:'Tops',price:99,image:'https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=800&q=85',tag:''}
 ];
+const D=window.SHERNS_DATA;if(D){items.length=0;items.push(...D.products);Object.assign(SHOP,{whatsapp:D.whatsapp,deliveryFee:D.deliveryFee,freeOver:D.freeOver});SHOP.pages.delivery[1]=D.delivery;SHOP.pages.privacy[1]=D.privacy}
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
 const save=()=>{if(window.SHERNS_URL&&!window.shopReady)return;try{localStorage.setItem('sherns-cart',JSON.stringify(cart));localStorage.setItem('sherns-wish',JSON.stringify(wishlist))}catch(e){}};
 const byId=id=>items.find(p=>p.id===id);
@@ -218,8 +223,6 @@ const drawBase=renderDrawer;renderDrawer=function(...a){drawBase(...a);const d=m
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sideMenu(false)});
 function findStyles(){$('shop').scrollIntoView();$('search').focus({preventScroll:true})}
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="store.js"></script>
 <script>
 (()=>{const s=[...document.querySelectorAll('.slide')],h=document.querySelector('.hero h1'),row=document.querySelector('.dotsrow');
 const titles=[['Elegance in','every detail.'],['Grace in','every glance.'],['Soft, flowing,','beautifully you.'],['Made for your','special moments.']];
@@ -257,4 +260,16 @@ addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-x;if(Math.a
 addEventListener('pointerup',e=>{if(!down)return;down=false;if(moved){const on=t.querySelector('.on');t.classList.remove('drag');if(on)t.scrollTo({left:on.offsetLeft-t.offsetLeft-(t.clientWidth-on.offsetWidth)/2,behavior:'smooth'});if(!t.contains(e.target))t.dispatchEvent(new Event('pointerup'))}});
 t.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);})();
 </script>
+<script>if(window.SHERNS_DATA){const u='https://wa.me/'+SHOP.whatsapp+'?text=Hello%2C%20I%20am%20interested';
+document.querySelectorAll('a[href*="wa.me"]').forEach(a=>a.href=u);const w=document.querySelector('.wa');if(w)w.onclick=()=>window.open(u,'_blank','noopener')}</script>
+<style>
+#track .card2{border-radius:18px;transform:perspective(900px) rotateY(24deg) scale(.86);transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .7s,box-shadow .7s}
+#track .card2.on~.card2{transform:perspective(900px) rotateY(-24deg) scale(.86)}
+#track .card2.on{transform:perspective(900px) rotateY(0) scale(1)}
+#track .card2:after{content:'';position:absolute;top:0;bottom:0;width:45%;left:-70%;background:linear-gradient(100deg,transparent,#ffffff73,transparent);transform:skewX(-18deg);pointer-events:none}
+#track .card2.on:after{animation:shine 1.3s .35s ease-in-out}@keyframes shine{to{left:140%}}
+#track .card2 b,#track .card2 small{display:block;opacity:0;transform:translateY(22px);transition:.5s}
+#track .card2.on b{opacity:1;transform:none;transition-delay:.3s}#track .card2.on small{opacity:1;transform:none;transition-delay:.45s}
+@media(prefers-reduced-motion:reduce){#track .card2,#track .card2.on~.card2{transform:none}#track .card2.on:after{animation:none}}
+</style>
 </body></html>
