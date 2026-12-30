@@ -136,7 +136,14 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif!important}
 <div class="toolbar"><div class="filters"><button class="filter active" onclick="setFilter('All',this)">All</button><button class="filter" onclick="setFilter('New',this)">New</button><button class="filter" onclick="setFilter('Dresses',this)">Dresses</button><button class="filter" onclick="setFilter('Co-ords',this)">Co-ords</button><button class="filter" onclick="setFilter('Modest Wear',this)">Modest Wear</button><button class="filter" onclick="setFilter('Tops',this)">Tops</button></div><select class="sort" id="sort" onchange="renderProducts()"><option value="featured">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div>
 <input class="search" id="search" type="search" placeholder="Search styles" aria-label="Search styles" oninput="renderProducts()"><div class="products" id="products"></div></section>
 
-<section class="story"><div class="story-img"></div><div class="story-copy"><div class="eyebrow">A little about us</div><h2>Welcome to the SHERNS family.</h2><p>SHERNS is a ladies' fashion dream built around one simple feeling: every woman deserves to feel confident, comfortable and beautiful. We're starting this journey with carefully selected styles and a lot of love. Thank you for being part of our story.</p><a href="#shop" class="btn" style="align-self:flex-start">Shop SHERNS</a></div></section>
+<section class="story letter" id="about"><div class="logocard">SHERNS<small>BY SHERI NISAM</small></div>
+<div><h2>Dear SHERNS Family,</h2>
+<p>We are Nisam and Sherena, a married couple beginning a new chapter together: our very own business, SHERNS.</p>
+<p>It started with a simple dream we shared at home, to offer women clothing that feels elegant, comfortable and truly theirs. Now we are building it side by side, learning as we go, cheering each other on and putting our hearts into every detail.</p>
+<p>A new business takes courage, and your support gives us plenty of it. Every visit, message, order and kind word helps our little dream grow. Thank you for being here at the very beginning. We can’t wait to dress you for your special moments.</p>
+<div class="sign"><i>With love,</i><b>Sheri – Nisam</b><span>FOUNDERS OF SHERNS</span></div>
+<button class="btn" onclick="shopBy('All')">Shop now</button>
+<form class="fb" onsubmit="event.preventDefault();window.open('https://wa.me/'+(SHOP.whatsapp||'917994839154')+'?text='+encodeURIComponent('Feedback from '+this.n.value+': '+this.m.value),'_blank','noopener')"><p>Your feedback means a lot to us. Tell us what you think!</p><input class="field" name="n" placeholder="Your name" required><textarea class="field" name="m" rows="3" placeholder="Your message" required></textarea><button class="btn">Send on WhatsApp</button></form></div></section>
 <section class="newsletter"><div class="eyebrow">Stay in style</div><h2>A little note from SHERNS</h2><p>Message us for new arrivals, special offers and a little fashion inspiration.</p><p style="margin-top:22px"><a class="btn" href="https://wa.me/917994839154?text=Hello%2C%20I%20am%20interested" target="_blank" rel="noopener">Get updates on WhatsApp</a></p></section>
 </main>
 <footer class="footer"><div class="footer-grid"><div><h3>SHERNS</h3><p>Ladies Fashion<br>Shop Stylish · Feel Beautiful</p><p>Thoughtfully selected styles for every version of you.</p></div><div><h4>Explore</h4><p><a href="#shop">Shop All</a><br><a href="#categories">Collections</a><br><a href="#size">Size Guide</a></p></div><div><h4>Customer Care</h4><p><a href="#" onclick="chat('Hello SHERNS!');return false">WhatsApp us</a><br><a href="#" onclick="showPage('delivery');return false">Delivery &amp; Returns</a><br><a href="#" onclick="showPage('privacy');return false">Privacy Policy</a></p></div></div><div class="copyright">© 2026 SHERNS. All rights reserved.</div></footer>
@@ -271,5 +278,14 @@ document.querySelectorAll('a[href*="wa.me"]').forEach(a=>a.href=u);const w=docum
 #track .card2 b,#track .card2 small{display:block;opacity:0;transform:translateY(22px);transition:.5s}
 #track .card2.on b{opacity:1;transform:none;transition-delay:.3s}#track .card2.on small{opacity:1;transform:none;transition-delay:.45s}
 @media(prefers-reduced-motion:reduce){#track .card2,#track .card2.on~.card2{transform:none}#track .card2.on:after{animation:none}}
+</style>
+<style>
+.story.letter{display:grid;grid-template-columns:1fr 1.2fr;gap:6%;align-items:start;padding:70px 7%;background:#fff;min-height:0;text-align:left}
+.logocard{position:sticky;top:110px;aspect-ratio:1;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#fffaf2,#f1e0c8);box-shadow:0 18px 45px #520d291f;color:var(--wine);font:600 clamp(36px,6vw,76px) 'Cormorant Garamond',serif;letter-spacing:.2em;text-indent:.2em}.logocard small{font:600 11px 'DM Sans',sans-serif;letter-spacing:.45em;margin-top:8px}
+.letter h2{font-size:clamp(30px,6vw,44px);margin:0 0 18px;color:var(--wine)}.letter p{line-height:1.9;color:#5d4a44}
+.sign{border-top:1px solid var(--line);padding-top:16px;margin:24px 0}.sign i,.sign b,.sign span{display:block}.sign b{font:600 28px 'Cormorant Garamond',serif;color:var(--wine)}.sign span{font-size:11px;letter-spacing:.25em;color:#8a7d70}
+.letter .btn{background:var(--wine);color:#fff;border:0;border-radius:12px;cursor:pointer}
+.fb{margin-top:34px;padding:22px;border:1px solid var(--line);border-radius:18px;background:#fbf8f3}.fb p{margin:0 0 8px}
+@media(max-width:650px){.story.letter{grid-template-columns:1fr;gap:30px;padding:44px 6%}.logocard{position:static;aspect-ratio:4/3}}
 </style>
 </body></html>
