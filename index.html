@@ -502,12 +502,12 @@ addEventListener('hashchange',route);addEventListener('popstate',route);route()}
 .addr .save{width:100%;background:var(--wine);color:#fff;border:0;border-radius:14px;min-height:50px;cursor:pointer}
 </style>
 <script>/* delivery addresses (saved on the customer's phone) and product code search */
-(()=>{const need=['n','m','house','area','city','district','state','pin'];
+(()=>{const need=['n','m','house','area','city'];let mem=null;
 const full=d=>d&&need.every(k=>d[k]);
-const load=()=>{const d=me();if(d&&d.list)return d;return{list:d?[d]:[],use:0}};
-const store=b=>{try{localStorage.setItem('sherns-me',JSON.stringify(b))}catch(e){}refresh()};
+const load=()=>{const d=mem||me();if(d&&d.list)return d;return{list:d?[d]:[],use:0}};
+const store=b=>{mem=b;try{localStorage.setItem('sherns-me',JSON.stringify(b))}catch(e){}refresh()};
 const current=()=>{const b=load(),d=b.list[b.use]||b.list[0];return full(d)?d:null};
-const details=d=>`\n\nDELIVER TO\nName: ${d.n}\nMobile: ${d.m}${d.alt?'\nAlternate: '+d.alt:''}\nAddress: ${d.house}, ${d.area}\nCity: ${d.city}\nDistrict: ${d.district}\nState: ${d.state} - ${d.pin}\nAddress type: ${d.type||'Home'}`;
+const details=d=>`\n\nDELIVER TO\nName: ${d.n}\nMobile: ${d.m}${d.alt?'\nAlternate: '+d.alt:''}\nAddress: ${d.house}, ${d.area}\nCity: ${d.city}\nDistrict: ${d.district||'-'}\nState: ${d.state||'-'} - ${d.pin||'-'}\nAddress type: ${d.type||'Home'}`;
 const open=msg=>{if(!SHOP.whatsapp){toast('WhatsApp number is not set up yet');return}const u='https://wa.me/'+SHOP.whatsapp+'?text='+encodeURIComponent(msg),w=window.open(u,'_blank');if(w)w.opener=null;else location.href=u};
 const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const btn=(cls,text,fn)=>{const e=node('button',cls,text);e.type='button';e.onclick=fn;return e};
@@ -538,14 +538,17 @@ if(i)r.append(btn('','Remove',()=>{b.list.splice(i,1);b.use=0;store(b);book()}))
 c.append(r);box.append(c)});
 if(b.list.length<2)box.append(btn('btn save','+ Add secondary address',()=>form('Secondary Address',1,book)));
 $('pageText').append(box)}
-window.fillDeliv=el=>{const d=current();el.innerHTML='';el.append(node('span','',d?`Deliver to: ${d.n}, ${d.city} - ${d.pin}`:'No delivery address yet'),btn('',d?'Change':'Add address',book))};
+window.fillDeliv=el=>{const b=load(),x=b.list[b.use]||b.list[0],d=full(x)?x:null;el.innerHTML='';if(!d){el.append(node('span','','No delivery address yet'),btn('','Add address',book));return}
+const box=node('div','swap');box.append(node('b','','Deliver to'));
+b.list.forEach((a,i)=>{if(!full(a))return;const o=btn(a===d?'on':'',`${a===d?'●':'○'} ${a.n}, ${a.house}, ${a.area}, ${a.city}`,()=>{b.use=i;store(b)});o.setAttribute('aria-pressed',a===d);box.append(o)});
+box.append(btn('',b.list.length<2?'+ Add another address':'Edit addresses',b.list.length<2?()=>form('Secondary Address',1):book));el.append(box)};
 const refresh=()=>document.querySelectorAll('.deliv').forEach(fillDeliv);
 window.account=()=>book();
-window.chat=msg=>{const d=current();if(d)return open(msg+details(d));closeDrawer();const b=load();form('Deliver To',b.list[b.use]?b.use:0,x=>open(msg+details(x)))};
+window.chat=msg=>{if(!/to order:/.test(msg))return open(msg);const d=current();if(d)return open(msg+details(d));closeDrawer();const b=load();form('Deliver To',b.list[b.use]?b.use:0,x=>open(msg+details(x)))};
 window.checkout=f=>{const pay=new FormData(f).get('p'),c=fee(),lines=cart.map(x=>`${byId(x.id).name} | Code ${code(byId(x.id))} | Size ${x.size} | Qty ${x.qty} | ${money(byId(x.id).price*x.qty)}`).join('\n');
 chat(`Hello SHERNS! I would like to order:\n${lines}\nSubtotal: ${money(subtotal())}\nDelivery: ${c===null?'please confirm':money(c)}\nTotal: ${money(subtotal()+(c||0))}${c===null?' + delivery':''}\nPayment: ${pay}`)};
 const base=window.renderDrawer;window.renderDrawer=t=>{base(t);const f=document.querySelector('#drawerBody form');if(f){f.innerHTML='<select class="field" name="p"><option>Cash on delivery</option><option>Bank transfer</option></select><button class="btn" style="width:100%">Send order on WhatsApp</button>';f.before(deliverLine())}};
-document.addEventListener('click',e=>{const a=e.target.closest('.wa,a[href*="wa.me"]');if(!a)return;e.preventDefault();e.stopPropagation();chat('Hello, I am interested')},true);
+document.addEventListener('click',e=>{const a=e.target.closest('.wa,a[href*="wa.me"]');if(!a||a.classList.contains('ab-wish'))return;e.preventDefault();e.stopPropagation();chat('Hello, I am interested')},true);
 refresh();
 // product code search
 const q=$('search');let timer;
@@ -626,4 +629,5 @@ body.aby #abgrid{animation:abUp 1.1s 2.9s both}
 for(let i=0;i<18;i++){const p=document.createElement('span');p.className='ab-spark';p.textContent='✦';p.setAttribute('aria-hidden','true');p.style.cssText='left:'+Math.random()*100+'%;font-size:'+(8+Math.random()*10)+'px;animation-duration:'+(6+Math.random()*7)+'s;animation-delay:-'+Math.random()*9+'s';page.append(p)}
 let was=false;const check=()=>{const on=document.body.classList.contains('aby');if(on&&!was){const v=document.createElement('div');v.className='ab-veil';v.setAttribute('aria-hidden','true');v.innerHTML='<b>ABAYAS</b><i></i>';document.body.append(v);setTimeout(()=>v.remove(),3250)}was=on};
 new MutationObserver(check).observe(document.body,{attributes:true,attributeFilter:['class']});check()})();</script>
+<style>.deliv .swap{width:100%;display:grid;gap:8px}.deliv .swap button{text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--wine);cursor:pointer;white-space:normal}.deliv .swap button.on{border:2px solid var(--wine);background:#fbf3e6}</style>
 </body></html>
