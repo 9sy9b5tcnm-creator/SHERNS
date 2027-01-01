@@ -543,4 +543,18 @@ q.blur();panel('Not listed','');$('pageText').textContent=typed?`Product code ${
 q.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>check(false),900)});
 q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(timer);check(true)}});
 })();</script>
+<style>
+#about.story.letter{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;align-items:stretch;max-width:980px;margin:0 auto;padding:40px 5%}
+#about .logocard{margin:0;display:flex;flex-direction:column;justify-content:center;border-radius:22px}
+#about .note{margin:0;text-align:left}
+#about .ab-vals{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#about .ab-vals div{background:#fff;border-radius:18px;padding:20px 12px;text-align:center;border-top:3px solid #e8cfa0;transition:transform .25s}
+#about .ab-vals div:hover{transform:translateY(-5px)}
+#about .ab-vals b{display:block;font:600 22px 'Cormorant Garamond',serif;color:#520d29}
+#about .ab-vals span{font-size:13px;color:#6b5a60}
+#about .ab-wish{grid-column:1/-1;justify-self:center}
+@media(max-width:760px){#about.story.letter{grid-template-columns:1fr}#about .ab-vals{gap:8px}#about .ab-vals div{padding:14px 6px}#about .ab-vals b{font-size:17px}}
+</style>
+<script>(()=>{const a=document.getElementById('about');if(!a)return;
+a.insertAdjacentHTML('beforeend','<div class="ab-vals"><div><b>Elegant</b><span>Styles for your special moments</span></div><div><b>Comfortable</b><span>Made to feel good all day</span></div><div><b>Truly yours</b><span>Fashion that feels like you</span></div></div><a class="btn ab-wish" target="_blank" rel="noopener" href="https://wa.me/917994839154?text='+encodeURIComponent('Hello Nisam & Sherena! Best wishes for SHERNS.')+'">Send us your wishes ❤️</a>')})();</script>
 </body></html>
